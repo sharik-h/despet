@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light dark;
+  --pet-color: #51485d;
+  --pet-outline: #28222f;
+  --body-shade: #3f374a;
+  --pet-shadow: rgba(42, 34, 48, 0.38);
+  --eye-fill: #f2ede5;
+  --pupil-fill: #4a4155;
+  --hover-y: -2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-app-region: drag;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pet-shell {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.pet-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.float-group {
+  transform-origin: 52% 88%;
+  transform: translateY(var(--hover-y));
+  animation: bob 3.8s ease-in-out infinite;
+}
+
+.pet-body {
+  fill: var(--pet-color);
+  stroke: var(--pet-outline);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill 320ms ease, stroke 320ms ease;
+}
+
+.body-shade {
+  fill: var(--body-shade);
+  opacity: 0.92;
+  transition: fill 320ms ease;
+}
+
+.ground-shadow {
+  fill: var(--pet-shadow);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadow-bob 3.8s ease-in-out infinite;
+}
+
+.mood-eye {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.eye-white {
+  fill: var(--eye-fill);
+  transition: fill 320ms ease;
+}
+
+.eye-ring {
+  fill: var(--eye-fill);
+  stroke: var(--pet-outline);
+  stroke-width: 2.5;
+  transition: fill 320ms ease, stroke 320ms ease;
+}
+
+.eye-core {
+  fill: var(--pet-color);
+  stroke: var(--pet-outline);
+  stroke-width: 2;
+  transition: fill 320ms ease, stroke 320ms ease;
+}
+
+.pupil {
+  fill: var(--pupil-fill);
+  transition: fill 320ms ease;
+}
+
+.scheme-dark-pet {
+  --pet-color: #51485d;
+  --pet-outline: #28222f;
+  --body-shade: #3f374a;
+  --pet-shadow: rgba(42, 34, 48, 0.38);
+  --eye-fill: #f2ede5;
+  --pupil-fill: #4a4155;
+}
+
+.scheme-light-pet {
+  --pet-color: #a79cb5;
+  --pet-outline: #eee8f2;
+  --body-shade: #83778f;
+  --pet-shadow: rgba(0, 0, 0, 0.34);
+  --eye-fill: #faf7f0;
+  --pupil-fill: #4c4356;
+}
+
+.mood-happy {
+  --hover-y: -4px;
+}
+
+.mood-sad {
+  --hover-y: 1px;
+}
+
+.mood-angry {
+  --hover-y: -2px;
+}
+
+.mood-sleepy {
+  --hover-y: 2px;
+}
+
+.mood-bored {
+  --hover-y: 0px;
+}
+
+.mood-happy .eye-happy,
+.mood-sad .eye-sad,
+.mood-angry .eye-angry,
+.mood-sleepy .eye-sleepy,
+.mood-bored .eye-bored {
+  opacity: 1;
+}
+
+.is-paused .float-group,
+.is-paused .ground-shadow {
+  animation-play-state: paused;
+}
+
+.clicked .float-group {
+  animation: pulse 320ms ease-out;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(var(--hover-y));
+  }
+  50% {
+    transform: translateY(calc(var(--hover-y) - 4px));
+  }
+}
+
+@keyframes shadow-bob {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scaleX(0.88);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateY(var(--hover-y)) scale(1);
+  }
+  50% {
+    transform: translateY(calc(var(--hover-y) - 4px)) scale(1.04);
+  }
+  100% {
+    transform: translateY(var(--hover-y)) scale(1);
+  }
+}

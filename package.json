@@ -1,0 +1,16 @@
+{
+  "name": "screen-pet",
+  "version": "0.1.0",
+  "description": "Always-on-top bottom-left desktop pet for macOS",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --test"
+  },
+  "devDependencies": {
+    "electron": "42.4.1"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  }
+}

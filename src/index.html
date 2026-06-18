@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Pet</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="stage" class="stage mood-happy scheme-dark-pet">
+      <button id="petButton" class="pet-shell" type="button" aria-label="Desktop pet">
+        <svg
+          id="petSvg"
+          class="pet-svg"
+          viewBox="0 0 180 180"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <ellipse class="ground-shadow" cx="99" cy="167" rx="30.4" ry="6" />
+          <g id="floatGroup" class="float-group">
+            <g transform="translate(8 2) scale(0.9)">
+              <path
+                id="petBody"
+                class="pet-body"
+                d="M45 38C62 32 84 27 105 22C124 18 142 21 153 33C164 45 168 65 165 86C162 105 157 120 159 132C161 143 169 146 181 139C178 151 169 160 157 165C139 173 112 176 89 172C76 170 69 164 67 153C64 144 66 133 69 124C72 114 73 105 57 98C42 91 33 80 29 64C25 49 31 42 45 38Z"
+              />
+              <path
+                class="body-shade"
+                d="M57 98C74 102 99 102 126 94C120 108 108 119 90 127C81 132 74 135 68 136C70 122 72 107 57 98Z"
+              />
+              <g class="mood-eye eye-happy">
+                <circle class="eye-ring" cx="124" cy="56" r="21" />
+                <circle class="eye-core" cx="124" cy="56" r="10" />
+              </g>
+              <g class="mood-eye eye-sad">
+                <path
+                  class="eye-white"
+                  d="M105 50C113 61 123 66 138 59C135 73 126 80 116 76C106 72 101 61 105 50Z"
+                />
+              </g>
+              <g class="mood-eye eye-angry">
+                <path
+                  class="eye-white"
+                  d="M103 48C116 52 130 52 143 47C140 60 132 66 122 66C112 65 106 59 103 48Z"
+                />
+              </g>
+              <g class="mood-eye eye-sleepy">
+                <path
+                  class="eye-white"
+                  d="M104 59C116 65 131 64 143 57C138 67 130 72 120 71C112 70 107 66 104 59Z"
+                />
+              </g>
+              <g class="mood-eye eye-bored">
+                <path
+                  class="eye-white"
+                  d="M104 53C115 47 130 47 143 52C141 66 133 72 122 72C112 72 106 65 104 53Z"
+                />
+                <circle class="pupil" cx="116" cy="61" r="4.5" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+  </html>
